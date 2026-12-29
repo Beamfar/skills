@@ -29,7 +29,7 @@ curl -sS --max-time 60 -G "https://api.beamfar.com/check/v1/check_website" --dat
 
 Read from the JSON:
 
-- the certificate: `parts.tls.facts`, there `Valid until` and `Days left`. `parts.tls.status` is `fail` when browsers do not accept it or when it ends within a week, and `warn` when it works but something needs attention (30 days or less, old encryption); `parts.tls.headline` says what;
+- the certificate: `parts.tls.facts`, there `Valid until` and `Days left`. `parts.tls.status` is `fail` when browsers do not accept it or when it ends within a week (one issued for less than six weeks: within a sixth of its life), and `warn` when it works but something needs attention (30 days or less, for a shorter-lived one a third of its life; old encryption); `parts.tls.headline` says what;
 - the domain: `parts.domain.facts`, there `Expires` and `Days left`.
 
 One network gets 15 calls a minute and 60 an hour. For a list, leave five seconds between two sites. For more than 50 sites, ask the user which come first and do the rest an hour later.
